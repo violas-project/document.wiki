@@ -22,7 +22,6 @@ We assume the following conditions:
 ```
 git clone https://github.com/violas-project/violas-sdk-java-demo.git && cd violas-sdk-java-demo
 ```
-_TODO: Provide a valid git_
 
 ### Install Dependencies
 ```
