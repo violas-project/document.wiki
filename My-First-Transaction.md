@@ -60,6 +60,8 @@ It's time to send some coins. _Account 0_ sends 42 vcoin to _Account 1_.
 ```java
         client.transfer(0, account1.getValue(), 42 * Client.MICRO_LIBRA_COIN); 
 ```
+_Warning: the transfer method uses a micro coin (millionth) as its unit value. Therefore, we need to modify the amount by a constant._
+
 To be sure, we can check the accounts' balances.
 ```java
         balance0 = client.getBalance(0);
@@ -67,7 +69,8 @@ To be sure, we can check the accounts' balances.
 ```
 
 #### Deploy a Move Contract 
-_TODO: Wait for Hunter's answers to complete this section._
+It's time to go one step further and deploy your own Move contract. Inside `scripts/token.mvir` you will find a simple contract for a custom token. If you want to get familiar with the Move programming language, check the [official documentation](https://developers.libra.org/docs/move-overview).
+First, we need to compile locally the contract into its binary form. Then we can deploy it on the blockchain: 
 ```java
         client.compile(
                 0,
@@ -76,7 +79,11 @@ _TODO: Wait for Hunter's answers to complete this section._
                 "");
 
         client.publishModule(0, scriptsPath + "token.mv");
+```
 
+Second, we need to compile and run a script to bound these accounts to the newly deployed token:
+
+```java
         client.compile(
                 0,
                 scriptsPath + "publish.mvir",
@@ -85,7 +92,10 @@ _TODO: Wait for Hunter's answers to complete this section._
 
         client.executeScript(0, scriptsPath+"publish.mv", new String[0]);
         client.executeScript(1, scriptsPath+"publish.mv", new String[0]);
+```
 
+And finally, we can test the new token with some simple commands:
+```java
         long sequence = client.getSequenceNumber(1);
         Pair<String, String> txn_event = client.getCommittedTxnsByAccSeq(1, sequence - 1);
         System.out.println("Account 0 balance = " + txn_event.getKey() + txn_event.getValue());
@@ -95,6 +105,8 @@ _TODO: Wait for Hunter's answers to complete this section._
             System.out.println("Account 0 balance = " + x.getKey() + x.getValue());
         }
 ```
+_TODO: Wait for Hunter's answers to complete this section._
+
 #### Test the Token Class
 _TODO: Wait for Hunter's answers to complete this section._
 ```java
@@ -113,7 +125,7 @@ Let's run the demo, to test the results. Simply run:
 ```
 ./run_SDK_Demo.sh
 ```
-This script export the correct Library Path and runs the _Demo.java_ file in the directory.
+This script exports the correct Library Path and runs the _Demo.java_ file in the directory.
 If everything goes well, you will see the following result:
 
 <img src="https://i.ibb.co/9ZWTrWb/Screen-Shot-2020-04-01-at-17-37-46.png" width="800">
